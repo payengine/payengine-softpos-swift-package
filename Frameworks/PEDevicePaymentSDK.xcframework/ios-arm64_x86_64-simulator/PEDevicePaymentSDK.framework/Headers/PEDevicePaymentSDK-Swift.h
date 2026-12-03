@@ -571,9 +571,9 @@ SWIFT_PROTOCOL("_TtP18PEDevicePaymentSDK8PEDevice_")
 /// \param transactionResultViewController A result handler used to receive a callback when a transaction result is dismissed.
 ///
 - (void)startTransactionWithRequest:(PEPaymentRequest * _Nonnull)request transactionResultViewController:(PETransactionResultViewController * _Nullable)transactionResultViewController;
-/// Cancel the currently active transaction, while the card is still being read.
-/// A sale is deliberately not cancellable once the card has been read; see
-/// <code>PEPaymentDevice/cancelTransaction()</code>.
+/// Cancels the currently active transaction, the same as the cardholder pressing Cancel: at the
+/// pre-tap alert, during the card read, and on Tap to Pay at the surcharge review, up to the
+/// cardholder’s Confirm. See <code>PEPaymentDevice/cancelTransaction()</code>.
 - (void)cancelTransaction;
 /// Select a nearby device
 /// <code>selectDevice</code> method is to select and connect to a device
@@ -918,14 +918,38 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) id <IPEEnvironment> _N
 /// the SDK will automatically invoke the result callback defined in this handler.
 ///
 - (void)startTransactionWithRequest:(PEPaymentRequest * _Nonnull)request transactionResultViewController:(PETransactionResultViewController * _Nullable)transactionResultViewController;
-/// Cancels the active transaction, while the card is still being read.
-/// A sale stops being cancellable once the card has been read. That is deliberate: the
-/// cardholder has presented their card and consented to the amount disclosed on the payment
-/// sheet, so the sale proceeds to authorization from there. A cancel issued afterwards is
-/// ignored rather than failing the sale.
-/// The window matters more on Tap to Pay than it looks. A sale using
-/// <code>PEDeviceDelegate/onCardRead(card:handler:)</code> sits in the surcharge gate for as long as the
-/// integrator takes to resolve it, and the card has already been read by then.
+/// Cancels the active transaction, the same as the cardholder pressing Cancel.
+/// A sale can be cancelled up to the moment the cardholder confirms it. What a cancel does
+/// depends on how far the sale has got:
+/// <ul>
+///   <li>
+///     <em>On Tap to Pay, while your pre-tap <code>PEPaymentRequest/alert</code> is up</em>, the alert closes and
+///     the sale ends exactly as if the cardholder had pressed its Cancel button: the card is never
+///     read, nothing is charged, and the result fails as cancelled by the user.
+///   </li>
+///   <li>
+///     <em>While the card is being read</em>, the read is cancelled and the sale ends as cancelled.
+///   </li>
+///   <li>
+///     <em>On Tap to Pay, while the Review Surcharge & Pay screen is open</em>, the screen closes and
+///     the sale ends exactly as if the cardholder had pressed Cancel: nothing is charged, the
+///     result fails with error code 1015 and <code>PEPaymentResult/surchargeStatus</code> reads
+///     <code>PESurchargeStatus/declined</code>. A cancel made after the card was read but before the screen
+///     opens, for example while <code>PEDeviceDelegate/onCardRead(card:handler:)</code> is resolving the
+///     surcharge, ends the sale the same way when the screen would open, without showing it.
+///   </li>
+///   <li>
+///     <em>Once the cardholder has pressed Confirm</em>, the sale is being authorized and a cancel is
+///     ignored. The same applies once the card has been read on a sale that shows no review screen,
+///     because it carries no surcharge to confirm. To undo a sale that went through, void or refund
+///     it.
+///   </li>
+/// </ul>
+/// A cancel that arrives after the cardholder has already answered the alert or the review screen
+/// is ignored: whichever comes first wins.
+/// Safe to call from any thread, and at any time: a cancel with nothing to stop does nothing.
+/// The outcome arrives through <code>PEDeviceDelegate/onTransactionFailed(transaction:)</code> or
+/// <code>PEDeviceDelegate/onTransactionCompleted(transaction:)</code> as usual.
 - (void)cancelTransaction;
 - (GetTransactionsResponse * _Nullable)getTransactionsWithPage:(NSInteger)page queryParams:(NSDictionary<NSString *, NSString *> * _Nonnull)queryParams error:(NSError * _Nullable * _Nullable)error SWIFT_WARN_UNUSED_RESULT;
 /// Version Number
@@ -1053,9 +1077,18 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK16PEPaymentRequest")
 @property (nonatomic) BOOL surchargeBypass;
 /// Whether the surcharge skips the tax portion of the transaction amount.
 /// Set to <code>true</code> to charge it on the base amount instead (transaction amount minus sales tax),
-/// in which case <code>sales_tax</code> must be present in <code>transactionData</code>. Ignored when
-/// <code>surchargeAmount</code> is set or the surcharge is bypassed. PayEngine applies the rule server
-/// side.
+/// in which case <code>sales_tax</code> must be present in <code>transactionData</code> as a number, or a numeric
+/// string, from 0 to the transaction amount. Ignored when <code>surchargeAmount</code> is set, the
+/// surcharge is bypassed, or the merchant account has surcharging turned off.
+/// Otherwise <code>PEPaymentDevice/startTransaction(request:transactionResultViewController:)</code>
+/// refuses the sale before the card is read when <code>sales_tax</code> is missing, not a number, negative
+/// or greater than the transaction amount. This applies whether or not the request declares a
+/// <code>surchargePercentage</code>, since the merchant’s configured rate may surcharge the sale anyway.
+/// \code
+/// request.skipSurchargeOnTax = true
+/// request.transactionData = PEJSON(["data": ["sales_tax": "0.80"]])
+///
+/// \endcode
 @property (nonatomic) BOOL skipSurchargeOnTax;
 /// <code>surchargeAmount</code> for Objective-C callers. <code>Decimal?</code> cannot be bridged, so the value is
 /// exposed as an <code>NSDecimalNumber?</code> under the same Objective-C name.
@@ -1066,6 +1099,9 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK16PEPaymentRequest")
 /// When present, the SDK displays the title and message and the user must Accept or Cancel
 /// before the card is read, mirroring the PAX device alert. Populated by the server for
 /// companion/socket transactions, or set by the integrator for local transactions.
+/// The alert waits for an answer with no time limit. Cancel ends the sale before the card is
+/// read, so nothing is charged, and the transaction fails as cancelled by the user. An alert
+/// your app dismisses or tears down without an answer counts as Cancel.
 @property (nonatomic, strong) PEAlert * _Nullable alert;
 /// Initializes a new payment request with the specified transaction amount, transaction data, and currency code.
 /// \param transactionAmount The amount of the transaction.
@@ -1173,30 +1209,12 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK18PESurchargeHandler")
 /// authorized on top of whatever surcharge you apply, so the cardholder is charged more than
 /// this: a 3% ceiling on 100.00 with 8.25% tax bills as 3.00 plus 0.25 tax.
 @property (nonatomic, readonly, strong) NSDecimalNumber * _Nullable maxAllowedSurcharge;
-/// Applies the given surcharge and continues the transaction. This is a one-shot decision: the first
-/// decision method you call wins, and later calls are ignored.
-/// Only valid when the request declared a <code>PEPaymentRequest/surchargePercentage</code> ceiling.
+/// Objective-C entry point for <code>provideSurcharge(_:)</code>, carrying the <code>provideSurcharge:error:</code>
+/// selector.
 /// <code>Decimal</code> bridges as the raw <code>NSDecimal</code> struct, while the rest of the surcharge API is
 /// exposed as <code>NSDecimalNumber</code>, so Objective-C gets this one instead. The distinct Swift name
 /// keeps the two from being ambiguous for a literal argument, mirroring
 /// <code>PEPaymentRequest/surchargeAmountNumber</code>.
-/// \param amount The surcharge to apply. Must not exceed <code>maxAllowedSurcharge</code>.
-///
-///
-/// throws:
-/// <code>PESurchargeError</code> when the value or configuration is invalid.
-/// <ul>
-///   <li>
-///     <code>.fixedSurchargeAlreadySet</code>, <code>.noSurchargeCeilingDeclared</code>, and <code>.negativeAmount</code> do not
-///     consume the decision: correct the value and call a decision method again.
-///   </li>
-///   <li>
-///     <code>.exceedsDeclaredCeiling</code> fails the transaction and is final, so a later call has no effect.
-///     Keep the amount within <code>maxAllowedSurcharge</code> rather than catching this and retrying.
-///     Objective-C entry point for <code>provideSurcharge(_:)</code>, carrying the <code>provideSurcharge:error:</code>
-///     selector.
-///   </li>
-/// </ul>
 - (BOOL)provideSurcharge:(NSDecimalNumber * _Nonnull)amount error:(NSError * _Nullable * _Nullable)error;
 /// Continues the transaction with no surcharge applied.
 - (void)bypassSurcharge;
@@ -1928,9 +1946,9 @@ SWIFT_PROTOCOL("_TtP18PEDevicePaymentSDK8PEDevice_")
 /// \param transactionResultViewController A result handler used to receive a callback when a transaction result is dismissed.
 ///
 - (void)startTransactionWithRequest:(PEPaymentRequest * _Nonnull)request transactionResultViewController:(PETransactionResultViewController * _Nullable)transactionResultViewController;
-/// Cancel the currently active transaction, while the card is still being read.
-/// A sale is deliberately not cancellable once the card has been read; see
-/// <code>PEPaymentDevice/cancelTransaction()</code>.
+/// Cancels the currently active transaction, the same as the cardholder pressing Cancel: at the
+/// pre-tap alert, during the card read, and on Tap to Pay at the surcharge review, up to the
+/// cardholder’s Confirm. See <code>PEPaymentDevice/cancelTransaction()</code>.
 - (void)cancelTransaction;
 /// Select a nearby device
 /// <code>selectDevice</code> method is to select and connect to a device
@@ -2275,14 +2293,38 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) id <IPEEnvironment> _N
 /// the SDK will automatically invoke the result callback defined in this handler.
 ///
 - (void)startTransactionWithRequest:(PEPaymentRequest * _Nonnull)request transactionResultViewController:(PETransactionResultViewController * _Nullable)transactionResultViewController;
-/// Cancels the active transaction, while the card is still being read.
-/// A sale stops being cancellable once the card has been read. That is deliberate: the
-/// cardholder has presented their card and consented to the amount disclosed on the payment
-/// sheet, so the sale proceeds to authorization from there. A cancel issued afterwards is
-/// ignored rather than failing the sale.
-/// The window matters more on Tap to Pay than it looks. A sale using
-/// <code>PEDeviceDelegate/onCardRead(card:handler:)</code> sits in the surcharge gate for as long as the
-/// integrator takes to resolve it, and the card has already been read by then.
+/// Cancels the active transaction, the same as the cardholder pressing Cancel.
+/// A sale can be cancelled up to the moment the cardholder confirms it. What a cancel does
+/// depends on how far the sale has got:
+/// <ul>
+///   <li>
+///     <em>On Tap to Pay, while your pre-tap <code>PEPaymentRequest/alert</code> is up</em>, the alert closes and
+///     the sale ends exactly as if the cardholder had pressed its Cancel button: the card is never
+///     read, nothing is charged, and the result fails as cancelled by the user.
+///   </li>
+///   <li>
+///     <em>While the card is being read</em>, the read is cancelled and the sale ends as cancelled.
+///   </li>
+///   <li>
+///     <em>On Tap to Pay, while the Review Surcharge & Pay screen is open</em>, the screen closes and
+///     the sale ends exactly as if the cardholder had pressed Cancel: nothing is charged, the
+///     result fails with error code 1015 and <code>PEPaymentResult/surchargeStatus</code> reads
+///     <code>PESurchargeStatus/declined</code>. A cancel made after the card was read but before the screen
+///     opens, for example while <code>PEDeviceDelegate/onCardRead(card:handler:)</code> is resolving the
+///     surcharge, ends the sale the same way when the screen would open, without showing it.
+///   </li>
+///   <li>
+///     <em>Once the cardholder has pressed Confirm</em>, the sale is being authorized and a cancel is
+///     ignored. The same applies once the card has been read on a sale that shows no review screen,
+///     because it carries no surcharge to confirm. To undo a sale that went through, void or refund
+///     it.
+///   </li>
+/// </ul>
+/// A cancel that arrives after the cardholder has already answered the alert or the review screen
+/// is ignored: whichever comes first wins.
+/// Safe to call from any thread, and at any time: a cancel with nothing to stop does nothing.
+/// The outcome arrives through <code>PEDeviceDelegate/onTransactionFailed(transaction:)</code> or
+/// <code>PEDeviceDelegate/onTransactionCompleted(transaction:)</code> as usual.
 - (void)cancelTransaction;
 - (GetTransactionsResponse * _Nullable)getTransactionsWithPage:(NSInteger)page queryParams:(NSDictionary<NSString *, NSString *> * _Nonnull)queryParams error:(NSError * _Nullable * _Nullable)error SWIFT_WARN_UNUSED_RESULT;
 /// Version Number
@@ -2410,9 +2452,18 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK16PEPaymentRequest")
 @property (nonatomic) BOOL surchargeBypass;
 /// Whether the surcharge skips the tax portion of the transaction amount.
 /// Set to <code>true</code> to charge it on the base amount instead (transaction amount minus sales tax),
-/// in which case <code>sales_tax</code> must be present in <code>transactionData</code>. Ignored when
-/// <code>surchargeAmount</code> is set or the surcharge is bypassed. PayEngine applies the rule server
-/// side.
+/// in which case <code>sales_tax</code> must be present in <code>transactionData</code> as a number, or a numeric
+/// string, from 0 to the transaction amount. Ignored when <code>surchargeAmount</code> is set, the
+/// surcharge is bypassed, or the merchant account has surcharging turned off.
+/// Otherwise <code>PEPaymentDevice/startTransaction(request:transactionResultViewController:)</code>
+/// refuses the sale before the card is read when <code>sales_tax</code> is missing, not a number, negative
+/// or greater than the transaction amount. This applies whether or not the request declares a
+/// <code>surchargePercentage</code>, since the merchant’s configured rate may surcharge the sale anyway.
+/// \code
+/// request.skipSurchargeOnTax = true
+/// request.transactionData = PEJSON(["data": ["sales_tax": "0.80"]])
+///
+/// \endcode
 @property (nonatomic) BOOL skipSurchargeOnTax;
 /// <code>surchargeAmount</code> for Objective-C callers. <code>Decimal?</code> cannot be bridged, so the value is
 /// exposed as an <code>NSDecimalNumber?</code> under the same Objective-C name.
@@ -2423,6 +2474,9 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK16PEPaymentRequest")
 /// When present, the SDK displays the title and message and the user must Accept or Cancel
 /// before the card is read, mirroring the PAX device alert. Populated by the server for
 /// companion/socket transactions, or set by the integrator for local transactions.
+/// The alert waits for an answer with no time limit. Cancel ends the sale before the card is
+/// read, so nothing is charged, and the transaction fails as cancelled by the user. An alert
+/// your app dismisses or tears down without an answer counts as Cancel.
 @property (nonatomic, strong) PEAlert * _Nullable alert;
 /// Initializes a new payment request with the specified transaction amount, transaction data, and currency code.
 /// \param transactionAmount The amount of the transaction.
@@ -2530,30 +2584,12 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK18PESurchargeHandler")
 /// authorized on top of whatever surcharge you apply, so the cardholder is charged more than
 /// this: a 3% ceiling on 100.00 with 8.25% tax bills as 3.00 plus 0.25 tax.
 @property (nonatomic, readonly, strong) NSDecimalNumber * _Nullable maxAllowedSurcharge;
-/// Applies the given surcharge and continues the transaction. This is a one-shot decision: the first
-/// decision method you call wins, and later calls are ignored.
-/// Only valid when the request declared a <code>PEPaymentRequest/surchargePercentage</code> ceiling.
+/// Objective-C entry point for <code>provideSurcharge(_:)</code>, carrying the <code>provideSurcharge:error:</code>
+/// selector.
 /// <code>Decimal</code> bridges as the raw <code>NSDecimal</code> struct, while the rest of the surcharge API is
 /// exposed as <code>NSDecimalNumber</code>, so Objective-C gets this one instead. The distinct Swift name
 /// keeps the two from being ambiguous for a literal argument, mirroring
 /// <code>PEPaymentRequest/surchargeAmountNumber</code>.
-/// \param amount The surcharge to apply. Must not exceed <code>maxAllowedSurcharge</code>.
-///
-///
-/// throws:
-/// <code>PESurchargeError</code> when the value or configuration is invalid.
-/// <ul>
-///   <li>
-///     <code>.fixedSurchargeAlreadySet</code>, <code>.noSurchargeCeilingDeclared</code>, and <code>.negativeAmount</code> do not
-///     consume the decision: correct the value and call a decision method again.
-///   </li>
-///   <li>
-///     <code>.exceedsDeclaredCeiling</code> fails the transaction and is final, so a later call has no effect.
-///     Keep the amount within <code>maxAllowedSurcharge</code> rather than catching this and retrying.
-///     Objective-C entry point for <code>provideSurcharge(_:)</code>, carrying the <code>provideSurcharge:error:</code>
-///     selector.
-///   </li>
-/// </ul>
 - (BOOL)provideSurcharge:(NSDecimalNumber * _Nonnull)amount error:(NSError * _Nullable * _Nullable)error;
 /// Continues the transaction with no surcharge applied.
 - (void)bypassSurcharge;
