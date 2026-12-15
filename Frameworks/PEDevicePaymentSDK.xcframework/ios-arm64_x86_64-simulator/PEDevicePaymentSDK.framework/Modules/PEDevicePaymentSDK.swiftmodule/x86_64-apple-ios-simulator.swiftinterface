@@ -94,8 +94,8 @@ import zlib
   public init(transactionType: PEDevicePaymentSDK::PETransactionType, transactionAmount: Foundation::Decimal, originalTransactionId: Swift::String, transactionData: PEDevicePaymentSDK::PEJSON? = nil, currencyCode: Swift::String = "USD")
   @objc public init(transactionAmount: Foundation::Decimal, currencyCode: Swift::String = "USD")
   @objc public init(transactionType: PEDevicePaymentSDK::PETransactionType, transactionAmount: Foundation::Decimal, originalTransactionId: Swift::String, currencyCode: Swift::String = "USD")
-  @objc deinit
   public func encode(to encoder: any Swift::Encoder) throws
+  @objc deinit
   required public init(from decoder: any Swift::Decoder) throws
 }
 @objc public class PEAlert : ObjectiveC::NSObject, Swift::Codable {
@@ -173,6 +173,8 @@ import zlib
   case noSurchargeCeilingDeclared
   case exceedsDeclaredCeiling
   case negativeAmount
+  case notEligible
+  case invalidTaxAmount
   public init?(rawValue: Swift::Int)
   public typealias RawValue = Swift::Int
   public static var _nsErrorDomain: Swift::String {
@@ -182,19 +184,64 @@ import zlib
     get
   }
 }
+public enum PESurchargeRate : Swift::Equatable {
+  case none
+  case rate(_: Foundation::Decimal, base: Foundation::Decimal? = nil)
+  public static func == (a: PEDevicePaymentSDK::PESurchargeRate, b: PEDevicePaymentSDK::PESurchargeRate) -> Swift::Bool
+}
+public enum PESurchargeTaxRate : Swift::Equatable {
+  case none
+  case rate(_: Foundation::Decimal)
+  public static func == (a: PEDevicePaymentSDK::PESurchargeTaxRate, b: PEDevicePaymentSDK::PESurchargeTaxRate) -> Swift::Bool
+}
 @_hasMissingDesignatedInitializers @objc public class PESurchargeHandler : ObjectiveC::NSObject, @unchecked Swift::Sendable {
-  @objc public var maxAllowedSurcharge: Foundation::NSDecimalNumber? {
+  @objc final public let deadlineMillis: Swift::Int64
+  @objc public var maxAllowedSurcharge: Foundation::NSDecimalNumber {
     @objc get
   }
   @objc(provideSurcharge:error:) public func provideSurchargeNumber(_ amount: Foundation::NSDecimalNumber) throws
-  public func provideSurcharge(_ amount: Foundation::Decimal) throws
+  @objc(provideSurcharge:taxAmount:error:) public func provideSurchargeNumber(_ amount: Foundation::NSDecimalNumber, taxAmount: Foundation::NSDecimalNumber) throws
+  public func provideSurcharge(_ amount: Foundation::Decimal, rate: PEDevicePaymentSDK::PESurchargeRate = .none) throws
+  public func provideSurcharge(_ amount: Foundation::Decimal, taxAmount: Foundation::Decimal, rate: PEDevicePaymentSDK::PESurchargeRate = .none, taxRate: PEDevicePaymentSDK::PESurchargeTaxRate = .none) throws
   @objc public func bypassSurcharge()
   @objc public func useDefaultSurcharge()
+  @objc public func failSurcharge()
   @objc deinit
 }
 @_hasMissingDesignatedInitializers @objc public class PECardInfo : ObjectiveC::NSObject, @unchecked Swift::Sendable {
   @objc final public let bin: Swift::String?
   @objc final public let last4: Swift::String?
+  @objc final public let eligibility: PEDevicePaymentSDK::PESurchargeEligibility?
+  @objc deinit
+}
+@objc public enum PESurchargeEligibilitySource : Swift::Int {
+  case nmi = 0
+  case merchantRules = 1
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@objc public enum PEFundingSource : Swift::Int {
+  case unknown = 0
+  case credit = 1
+  case debit = 2
+  case prepaid = 3
+  case gift = 4
+  case charge = 5
+  public init?(rawValue: Swift::Int)
+  public typealias RawValue = Swift::Int
+  public var rawValue: Swift::Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers @objc public class PESurchargeEligibility : ObjectiveC::NSObject, @unchecked Swift::Sendable {
+  @objc final public let isEligible: Swift::Bool
+  @objc final public let maxPercent: Foundation::NSDecimalNumber?
+  @objc final public let maxAmount: Foundation::NSDecimalNumber?
+  @objc final public let fundingSource: PEDevicePaymentSDK::PEFundingSource
+  @objc final public let source: PEDevicePaymentSDK::PESurchargeEligibilitySource
   @objc deinit
 }
 @objc public enum PESurchargeStatus : Swift::Int {
@@ -205,6 +252,7 @@ import zlib
   case bypassed = 4
   case eligibilityUnknown = 5
   case declined = 6
+  case zeroSurcharge = 7
   public init?(rawValue: Swift::Int)
   public typealias RawValue = Swift::Int
   public var rawValue: Swift::Int {
@@ -776,6 +824,12 @@ extension PEDevicePaymentSDK::LcdSelection : Swift::Hashable {}
 extension PEDevicePaymentSDK::PESurchargeError : Swift::Equatable {}
 extension PEDevicePaymentSDK::PESurchargeError : Swift::Hashable {}
 extension PEDevicePaymentSDK::PESurchargeError : Swift::RawRepresentable {}
+extension PEDevicePaymentSDK::PESurchargeEligibilitySource : Swift::Equatable {}
+extension PEDevicePaymentSDK::PESurchargeEligibilitySource : Swift::Hashable {}
+extension PEDevicePaymentSDK::PESurchargeEligibilitySource : Swift::RawRepresentable {}
+extension PEDevicePaymentSDK::PEFundingSource : Swift::Equatable {}
+extension PEDevicePaymentSDK::PEFundingSource : Swift::Hashable {}
+extension PEDevicePaymentSDK::PEFundingSource : Swift::RawRepresentable {}
 extension PEDevicePaymentSDK::PESurchargeStatus : Swift::Equatable {}
 extension PEDevicePaymentSDK::PESurchargeStatus : Swift::Hashable {}
 extension PEDevicePaymentSDK::PESurchargeStatus : Swift::RawRepresentable {}

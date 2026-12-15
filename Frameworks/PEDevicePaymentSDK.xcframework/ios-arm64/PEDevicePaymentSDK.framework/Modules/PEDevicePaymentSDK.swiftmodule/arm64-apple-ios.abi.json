@@ -3033,6 +3033,34 @@
             "init_kind": "Designated"
           },
           {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:18PEDevicePaymentSDK16PEPaymentRequestC6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s18PEDevicePaymentSDK16PEPaymentRequestC6encode2toys7Encoder_p_tKF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init()",
@@ -3086,31 +3114,6 @@
             ],
             "throwing": true,
             "init_kind": "Designated"
-          },
-          {
-            "kind": "Function",
-            "name": "encode",
-            "printedName": "encode(to:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Encoder",
-                "printedName": "any Swift.Encoder",
-                "usr": "s:s7EncoderP"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:18PEDevicePaymentSDK16PEPaymentRequestC6encode2toys7Encoder_p_tKF",
-            "mangledName": "$s18PEDevicePaymentSDK16PEPaymentRequestC6encode2toys7Encoder_p_tKF",
-            "moduleName": "PEDevicePaymentSDK",
-            "implicit": true,
-            "throwing": true,
-            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -6280,6 +6283,90 @@
             "fixedbinaryorder": 3
           },
           {
+            "kind": "Var",
+            "name": "notEligible",
+            "printedName": "notEligible",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeError.Type) -> PEDevicePaymentSDK.PESurchargeError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeError",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeError",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeError"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeError",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeError",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeError"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeError@PESurchargeErrorNotEligible",
+            "mangledName": "$s18PEDevicePaymentSDK16PESurchargeErrorO11notEligibleyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 4
+          },
+          {
+            "kind": "Var",
+            "name": "invalidTaxAmount",
+            "printedName": "invalidTaxAmount",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeError.Type) -> PEDevicePaymentSDK.PESurchargeError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeError",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeError",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeError"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeError",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeError",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeError"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeError@PESurchargeErrorInvalidTaxAmount",
+            "mangledName": "$s18PEDevicePaymentSDK16PESurchargeErrorO16invalidTaxAmountyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 5
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init(rawValue:)",
@@ -6493,9 +6580,407 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "PESurchargeRate",
+        "printedName": "PESurchargeRate",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "none",
+            "printedName": "none",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeRate.Type) -> PEDevicePaymentSDK.PESurchargeRate",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeRate",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                    "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeRate.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeRate",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                        "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO4noneyA2CmF",
+            "mangledName": "$s18PEDevicePaymentSDK15PESurchargeRateO4noneyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rate",
+            "printedName": "rate",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeRate.Type) -> (Foundation.Decimal, Foundation.Decimal?) -> PEDevicePaymentSDK.PESurchargeRate",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Foundation.Decimal, Foundation.Decimal?) -> PEDevicePaymentSDK.PESurchargeRate",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeRate",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                        "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Foundation.Decimal, base: Foundation.Decimal?)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decimal",
+                            "printedName": "Foundation.Decimal",
+                            "usr": "c:@SA@NSDecimal"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "Foundation.Decimal?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Decimal",
+                                "printedName": "Foundation.Decimal",
+                                "usr": "c:@SA@NSDecimal"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeRate.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeRate",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                        "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO4rateyACSo9NSDecimala_AFSgtcACmF",
+            "mangledName": "$s18PEDevicePaymentSDK15PESurchargeRateO4rateyACSo9NSDecimala_AFSgtcACmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s18PEDevicePaymentSDK15PESurchargeRateO2eeoiySbAC_ACtFZ",
+            "moduleName": "PEDevicePaymentSDK",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO",
+        "mangledName": "$s18PEDevicePaymentSDK15PESurchargeRateO",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PESurchargeTaxRate",
+        "printedName": "PESurchargeTaxRate",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "none",
+            "printedName": "none",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeTaxRate.Type) -> PEDevicePaymentSDK.PESurchargeTaxRate",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeTaxRate",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                    "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeTaxRate",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                        "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO4noneyA2CmF",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeTaxRateO4noneyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rate",
+            "printedName": "rate",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeTaxRate.Type) -> (Foundation.Decimal) -> PEDevicePaymentSDK.PESurchargeTaxRate",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Foundation.Decimal) -> PEDevicePaymentSDK.PESurchargeTaxRate",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeTaxRate",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                        "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decimal",
+                        "printedName": "Foundation.Decimal",
+                        "usr": "c:@SA@NSDecimal"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeTaxRate",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                        "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO4rateyACSo9NSDecimalacACmF",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeTaxRateO4rateyACSo9NSDecimalacACmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeTaxRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeTaxRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeTaxRateO2eeoiySbAC_ACtFZ",
+            "moduleName": "PEDevicePaymentSDK",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO",
+        "mangledName": "$s18PEDevicePaymentSDK18PESurchargeTaxRateO",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "PESurchargeHandler",
         "printedName": "PESurchargeHandler",
         "children": [
+          {
+            "kind": "Var",
+            "name": "deadlineMillis",
+            "printedName": "deadlineMillis",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(py)deadlineMillis",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC14deadlineMilliss5Int64Vvp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(im)deadlineMillis",
+                "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC14deadlineMilliss5Int64Vvg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
           {
             "kind": "Var",
             "name": "maxAllowedSurcharge",
@@ -6503,22 +6988,14 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Foundation.NSDecimalNumber?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "NSDecimalNumber",
-                    "printedName": "Foundation.NSDecimalNumber",
-                    "usr": "c:objc(cs)NSDecimalNumber"
-                  }
-                ],
-                "usr": "s:Sq"
+                "name": "NSDecimalNumber",
+                "printedName": "Foundation.NSDecimalNumber",
+                "usr": "c:objc(cs)NSDecimalNumber"
               }
             ],
             "declKind": "Var",
             "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(py)maxAllowedSurcharge",
-            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC19maxAllowedSurchargeSo15NSDecimalNumberCSgvp",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC19maxAllowedSurchargeSo15NSDecimalNumberCvp",
             "moduleName": "PEDevicePaymentSDK",
             "declAttributes": [
               "AccessControl",
@@ -6533,22 +7010,14 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Foundation.NSDecimalNumber?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "NSDecimalNumber",
-                        "printedName": "Foundation.NSDecimalNumber",
-                        "usr": "c:objc(cs)NSDecimalNumber"
-                      }
-                    ],
-                    "usr": "s:Sq"
+                    "name": "NSDecimalNumber",
+                    "printedName": "Foundation.NSDecimalNumber",
+                    "usr": "c:objc(cs)NSDecimalNumber"
                   }
                 ],
                 "declKind": "Accessor",
                 "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(im)maxAllowedSurcharge",
-                "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC19maxAllowedSurchargeSo15NSDecimalNumberCSgvg",
+                "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC19maxAllowedSurchargeSo15NSDecimalNumberCvg",
                 "moduleName": "PEDevicePaymentSDK",
                 "declAttributes": [
                   "ObjC"
@@ -6589,8 +7058,44 @@
           },
           {
             "kind": "Function",
+            "name": "provideSurchargeNumber",
+            "printedName": "provideSurchargeNumber(_:taxAmount:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDecimalNumber",
+                "printedName": "Foundation.NSDecimalNumber",
+                "usr": "c:objc(cs)NSDecimalNumber"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDecimalNumber",
+                "printedName": "Foundation.NSDecimalNumber",
+                "usr": "c:objc(cs)NSDecimalNumber"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(im)provideSurcharge:taxAmount:error:",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC22provideSurchargeNumber_9taxAmountySo09NSDecimalH0C_AGtKF",
+            "moduleName": "PEDevicePaymentSDK",
+            "objc_name": "provideSurcharge:taxAmount:error:",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "provideSurcharge",
-            "printedName": "provideSurcharge(_:)",
+            "printedName": "provideSurcharge(_:rate:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -6602,11 +7107,66 @@
                 "name": "Decimal",
                 "printedName": "Foundation.Decimal",
                 "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                "hasDefaultArg": true,
+                "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
               }
             ],
             "declKind": "Func",
-            "usr": "s:18PEDevicePaymentSDK18PESurchargeHandlerC16provideSurchargeyySo9NSDecimalaKF",
-            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC16provideSurchargeyySo9NSDecimalaKF",
+            "usr": "s:18PEDevicePaymentSDK18PESurchargeHandlerC16provideSurcharge_4rateySo9NSDecimala_AA0D4RateOtKF",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC16provideSurcharge_4rateySo9NSDecimala_AA0D4RateOtKF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "provideSurcharge",
+            "printedName": "provideSurcharge(_:taxAmount:rate:taxRate:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decimal",
+                "printedName": "Foundation.Decimal",
+                "usr": "c:@SA@NSDecimal"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeRate",
+                "hasDefaultArg": true,
+                "usr": "s:18PEDevicePaymentSDK15PESurchargeRateO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeTaxRate",
+                "printedName": "PEDevicePaymentSDK.PESurchargeTaxRate",
+                "hasDefaultArg": true,
+                "usr": "s:18PEDevicePaymentSDK18PESurchargeTaxRateO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:18PEDevicePaymentSDK18PESurchargeHandlerC16provideSurcharge_9taxAmount4rate0H4RateySo9NSDecimala_AiA0dK0OAA0d3TaxK0OtKF",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC16provideSurcharge_9taxAmount4rate0H4RateySo9NSDecimala_AiA0dK0OAA0d3TaxK0OtKF",
             "moduleName": "PEDevicePaymentSDK",
             "declAttributes": [
               "AccessControl",
@@ -6651,6 +7211,28 @@
             "declKind": "Func",
             "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(im)useDefaultSurcharge",
             "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC19useDefaultSurchargeyyF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "failSurcharge",
+            "printedName": "failSurcharge()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeHandler(im)failSurcharge",
+            "mangledName": "$s18PEDevicePaymentSDK18PESurchargeHandlerC13failSurchargeyyF",
             "moduleName": "PEDevicePaymentSDK",
             "declAttributes": [
               "AccessControl",
@@ -6940,6 +7522,73 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "eligibility",
+            "printedName": "eligibility",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "PEDevicePaymentSDK.PESurchargeEligibility?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeEligibility",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibility",
+                    "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PECardInfo(py)eligibility",
+            "mangledName": "$s18PEDevicePaymentSDK10PECardInfoC11eligibilityAA22PESurchargeEligibilityCSgvp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibility?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeEligibility",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeEligibility",
+                        "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PECardInfo(im)eligibility",
+                "mangledName": "$s18PEDevicePaymentSDK10PECardInfoC11eligibilityAA22PESurchargeEligibilityCSgvg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init()",
@@ -6969,6 +7618,1047 @@
         "declKind": "Class",
         "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PECardInfo",
         "mangledName": "$s18PEDevicePaymentSDK10PECardInfoC",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PESurchargeEligibilitySource",
+        "printedName": "PESurchargeEligibilitySource",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "nmi",
+            "printedName": "nmi",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeEligibilitySource.Type) -> PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeEligibilitySource",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeEligibilitySource",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource@PESurchargeEligibilitySourceNmi",
+            "mangledName": "$s18PEDevicePaymentSDK28PESurchargeEligibilitySourceO3nmiyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "merchantRules",
+            "printedName": "merchantRules",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeEligibilitySource.Type) -> PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeEligibilitySource",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeEligibilitySource",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource@PESurchargeEligibilitySourceMerchantRules",
+            "mangledName": "$s18PEDevicePaymentSDK28PESurchargeEligibilitySourceO13merchantRulesyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 1
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeEligibilitySource",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:18PEDevicePaymentSDK28PESurchargeEligibilitySourceO8rawValueACSgSi_tcfc",
+            "mangledName": "$s18PEDevicePaymentSDK28PESurchargeEligibilitySourceO8rawValueACSgSi_tcfc",
+            "moduleName": "PEDevicePaymentSDK",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18PEDevicePaymentSDK28PESurchargeEligibilitySourceO8rawValueSivp",
+            "mangledName": "$s18PEDevicePaymentSDK28PESurchargeEligibilitySourceO8rawValueSivp",
+            "moduleName": "PEDevicePaymentSDK",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18PEDevicePaymentSDK28PESurchargeEligibilitySourceO8rawValueSivg",
+                "mangledName": "$s18PEDevicePaymentSDK28PESurchargeEligibilitySourceO8rawValueSivg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource",
+        "mangledName": "$s18PEDevicePaymentSDK28PESurchargeEligibilitySourceO",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PEFundingSource",
+        "printedName": "PEFundingSource",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "unknown",
+            "printedName": "unknown",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PEFundingSource.Type) -> PEDevicePaymentSDK.PEFundingSource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PEFundingSource",
+                        "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource@PEFundingSourceUnknown",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO7unknownyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "credit",
+            "printedName": "credit",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PEFundingSource.Type) -> PEDevicePaymentSDK.PEFundingSource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PEFundingSource",
+                        "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource@PEFundingSourceCredit",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO6credityA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 1
+          },
+          {
+            "kind": "Var",
+            "name": "debit",
+            "printedName": "debit",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PEFundingSource.Type) -> PEDevicePaymentSDK.PEFundingSource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PEFundingSource",
+                        "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource@PEFundingSourceDebit",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO5debityA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 2
+          },
+          {
+            "kind": "Var",
+            "name": "prepaid",
+            "printedName": "prepaid",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PEFundingSource.Type) -> PEDevicePaymentSDK.PEFundingSource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PEFundingSource",
+                        "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource@PEFundingSourcePrepaid",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO7prepaidyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 3
+          },
+          {
+            "kind": "Var",
+            "name": "gift",
+            "printedName": "gift",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PEFundingSource.Type) -> PEDevicePaymentSDK.PEFundingSource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PEFundingSource",
+                        "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource@PEFundingSourceGift",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO4giftyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 4
+          },
+          {
+            "kind": "Var",
+            "name": "charge",
+            "printedName": "charge",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PEFundingSource.Type) -> PEDevicePaymentSDK.PEFundingSource",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PEFundingSource",
+                        "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource@PEFundingSourceCharge",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO6chargeyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 5
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "PEDevicePaymentSDK.PEFundingSource?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:18PEDevicePaymentSDK15PEFundingSourceO8rawValueACSgSi_tcfc",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO8rawValueACSgSi_tcfc",
+            "moduleName": "PEDevicePaymentSDK",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18PEDevicePaymentSDK15PEFundingSourceO8rawValueSivp",
+            "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO8rawValueSivp",
+            "moduleName": "PEDevicePaymentSDK",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18PEDevicePaymentSDK15PEFundingSourceO8rawValueSivg",
+                "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO8rawValueSivg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource",
+        "mangledName": "$s18PEDevicePaymentSDK15PEFundingSourceO",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PESurchargeEligibility",
+        "printedName": "PESurchargeEligibility",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "isEligible",
+            "printedName": "isEligible",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(py)isEligible",
+            "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC10isEligibleSbvp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(im)isEligible",
+                "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC10isEligibleSbvg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "maxPercent",
+            "printedName": "maxPercent",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDecimalNumber?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDecimalNumber",
+                    "printedName": "Foundation.NSDecimalNumber",
+                    "usr": "c:objc(cs)NSDecimalNumber"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(py)maxPercent",
+            "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC10maxPercentSo15NSDecimalNumberCSgvp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.NSDecimalNumber?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSDecimalNumber",
+                        "printedName": "Foundation.NSDecimalNumber",
+                        "usr": "c:objc(cs)NSDecimalNumber"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(im)maxPercent",
+                "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC10maxPercentSo15NSDecimalNumberCSgvg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "maxAmount",
+            "printedName": "maxAmount",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDecimalNumber?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDecimalNumber",
+                    "printedName": "Foundation.NSDecimalNumber",
+                    "usr": "c:objc(cs)NSDecimalNumber"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(py)maxAmount",
+            "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC9maxAmountSo15NSDecimalNumberCSgvp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Foundation.NSDecimalNumber?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "NSDecimalNumber",
+                        "printedName": "Foundation.NSDecimalNumber",
+                        "usr": "c:objc(cs)NSDecimalNumber"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(im)maxAmount",
+                "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC9maxAmountSo15NSDecimalNumberCSgvg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "fundingSource",
+            "printedName": "fundingSource",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PEFundingSource",
+                "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(py)fundingSource",
+            "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC13fundingSourceAA09PEFundingG0Ovp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PEFundingSource",
+                    "printedName": "PEDevicePaymentSDK.PEFundingSource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PEFundingSource"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(im)fundingSource",
+                "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC13fundingSourceAA09PEFundingG0Ovg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "source",
+            "printedName": "source",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeEligibilitySource",
+                "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(py)source",
+            "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC6sourceAA0dE6SourceOvp",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeEligibilitySource",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeEligibilitySource",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeEligibilitySource"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(im)source",
+                "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC6sourceAA0dE6SourceOvg",
+                "moduleName": "PEDevicePaymentSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PESurchargeEligibility",
+                "printedName": "PEDevicePaymentSDK.PESurchargeEligibility",
+                "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility(im)init",
+            "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityCACycfc",
+            "moduleName": "PEDevicePaymentSDK",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@PEDevicePaymentSDK@objc(cs)PESurchargeEligibility",
+        "mangledName": "$s18PEDevicePaymentSDK22PESurchargeEligibilityC",
         "moduleName": "PEDevicePaymentSDK",
         "declAttributes": [
           "AccessControl",
@@ -7378,6 +9068,48 @@
               "ObjC"
             ],
             "fixedbinaryorder": 6
+          },
+          {
+            "kind": "Var",
+            "name": "zeroSurcharge",
+            "printedName": "zeroSurcharge",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(PEDevicePaymentSDK.PESurchargeStatus.Type) -> PEDevicePaymentSDK.PESurchargeStatus",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PESurchargeStatus",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeStatus",
+                    "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeStatus"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "PEDevicePaymentSDK.PESurchargeStatus.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PESurchargeStatus",
+                        "printedName": "PEDevicePaymentSDK.PESurchargeStatus",
+                        "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeStatus"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@PEDevicePaymentSDK@E@PESurchargeStatus@PESurchargeStatusZeroSurcharge",
+            "mangledName": "$s18PEDevicePaymentSDK17PESurchargeStatusO13zeroSurchargeyA2CmF",
+            "moduleName": "PEDevicePaymentSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 7
           },
           {
             "kind": "Constructor",
@@ -22624,6 +24356,26 @@
       },
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "PEDevicePaymentSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "ProximityReader",
         "printedName": "ProximityReader",
         "declKind": "Import",
@@ -30711,70 +32463,84 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "BooleanLiteral",
-      "offset": 1275,
+      "offset": 1388,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
+      "kind": "IntegerLiteral",
+      "offset": 8794,
+      "length": 2,
+      "value": "25"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "Array",
-      "offset": 10430,
+      "offset": 11344,
       "length": 34,
       "value": "[\"street\", \"city\", \"state\", \"zip\"]"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "BooleanLiteral",
-      "offset": 12766,
+      "offset": 13680,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "BooleanLiteral",
-      "offset": 13844,
+      "offset": 14758,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
+      "kind": "BooleanLiteral",
+      "offset": 17698,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "StringLiteral",
-      "offset": 16704,
+      "offset": 18989,
       "length": 5,
       "value": "\"USD\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "StringLiteral",
-      "offset": 17619,
+      "offset": 19904,
       "length": 5,
       "value": "\"USD\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "StringLiteral",
-      "offset": 18290,
+      "offset": 20575,
       "length": 5,
       "value": "\"USD\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "StringLiteral",
-      "offset": 19077,
+      "offset": 21362,
       "length": 5,
       "value": "\"USD\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "StringLiteral",
-      "offset": 34662,
+      "offset": 43265,
       "length": 9,
       "value": "\"<[^>]+>\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentRequest.swift",
       "kind": "StringLiteral",
-      "offset": 34679,
+      "offset": 43282,
       "length": 2,
       "value": "\"\""
     },
@@ -31334,63 +33100,140 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 728,
+      "offset": 807,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 841,
+      "offset": 1071,
       "length": 26,
       "value": "2"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 947,
+      "offset": 1209,
       "length": 22,
       "value": "3"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 1021,
+      "offset": 1283,
       "length": 14,
       "value": "4"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 2151,
+      "offset": 1637,
+      "length": 11,
+      "value": "5"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1901,
+      "length": 16,
+      "value": "6"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
+      "kind": "IntegerLiteral",
+      "offset": 6456,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "BooleanLiteral",
-      "offset": 5686,
+      "offset": 10242,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeConfig.swift",
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
+      "kind": "BooleanLiteral",
+      "offset": 10470,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeHandler.swift",
       "kind": "IntegerLiteral",
-      "offset": 3855,
-      "length": 2,
-      "value": "30"
+      "offset": 13887,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 372,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 481,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1249,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1292,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1333,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1378,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1417,
+      "length": 1,
+      "value": "4"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeEligibility.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1460,
+      "length": 1,
+      "value": "5"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeConfig.swift",
       "kind": "StringLiteral",
-      "offset": 4359,
+      "offset": 3498,
       "length": 24,
       "value": "\"process_with_surcharge\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeConfig.swift",
       "kind": "StringLiteral",
-      "offset": 4419,
+      "offset": 3558,
       "length": 27,
       "value": "\"process_without_surcharge\""
     },
@@ -31442,6 +33285,20 @@
       "offset": 1953,
       "length": 1,
       "value": "6"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeStatus.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2345,
+      "length": 1,
+      "value": "7"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeStatus.swift",
+      "kind": "StringLiteral",
+      "offset": 2676,
+      "length": 10,
+      "value": "\"provided\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/TapToPay\/PESurchargeBreakdown.swift",
@@ -32090,7 +33947,7 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PaymentResult.swift",
       "kind": "StringLiteral",
-      "offset": 6246,
+      "offset": 8268,
       "length": 5,
       "value": "\"USD\""
     },
@@ -32124,22 +33981,120 @@
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
-      "kind": "BooleanLiteral",
-      "offset": 11899,
-      "length": 4,
-      "value": "true"
+      "kind": "StringLiteral",
+      "offset": 10647,
+      "length": 14,
+      "value": "\"card_read_id\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 10686,
+      "length": 24,
+      "value": "\"review_timeout_seconds\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 10754,
+      "length": 20,
+      "value": "\"expires_in_seconds\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 16047,
+      "length": 13,
+      "value": "\"merchant_id\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 16429,
+      "length": 18,
+      "value": "\"transaction_type\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 16460,
+      "length": 11,
+      "value": "\"card_read\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 16488,
+      "length": 15,
+      "value": "\"include_quote\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 17863,
+      "length": 18,
+      "value": "\"device_initiated\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 17901,
+      "length": 18,
+      "value": "\"surcharge_amount\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 17960,
+      "length": 22,
+      "value": "\"surcharge_percentage\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 18005,
+      "length": 21,
+      "value": "\"transaction_address\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 18069,
+      "length": 26,
+      "value": "\"nmi_surcharge_gateway_id\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 18116,
+      "length": 20,
+      "value": "\"surcharge_tax_rate\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 18176,
+      "length": 23,
+      "value": "\"skip_surcharge_on_tax\""
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
+      "kind": "StringLiteral",
+      "offset": 18212,
+      "length": 11,
+      "value": "\"sales_tax\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
       "kind": "IntegerLiteral",
-      "offset": 15422,
+      "offset": 22535,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Services\/PEAPIService.swift",
       "kind": "Dictionary",
-      "offset": 15457,
+      "offset": 22570,
       "length": 3,
       "value": "[]"
     },
@@ -32783,294 +34738,315 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 2474,
+      "offset": 2690,
+      "length": 4,
+      "value": "1016"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2888,
+      "length": 4,
+      "value": "1017"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3105,
+      "length": 4,
+      "value": "1018"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3220,
       "length": 4,
       "value": "1010"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 2576,
+      "offset": 3322,
       "length": 4,
       "value": "2001"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 2706,
+      "offset": 3452,
       "length": 4,
       "value": "2002"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 2820,
+      "offset": 3566,
       "length": 4,
       "value": "2003"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 2952,
+      "offset": 3698,
       "length": 4,
       "value": "2004"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3092,
+      "offset": 3838,
       "length": 4,
       "value": "2005"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3236,
+      "offset": 3982,
       "length": 4,
       "value": "2006"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3336,
+      "offset": 4082,
       "length": 4,
       "value": "2007"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3471,
+      "offset": 4217,
       "length": 4,
       "value": "2008"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3590,
+      "offset": 4336,
       "length": 4,
       "value": "2009"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3716,
+      "offset": 4462,
       "length": 4,
       "value": "2010"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3831,
+      "offset": 4577,
       "length": 4,
       "value": "2011"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 3950,
+      "offset": 4696,
       "length": 4,
       "value": "2012"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4052,
+      "offset": 4798,
       "length": 4,
       "value": "2013"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4185,
+      "offset": 4931,
       "length": 4,
       "value": "2014"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4291,
+      "offset": 5037,
       "length": 4,
       "value": "2015"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4415,
+      "offset": 5161,
       "length": 4,
       "value": "2016"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4523,
+      "offset": 5269,
       "length": 4,
       "value": "2017"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4656,
+      "offset": 5402,
       "length": 4,
       "value": "2018"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4784,
+      "offset": 5530,
       "length": 4,
       "value": "2019"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 4898,
+      "offset": 5644,
       "length": 4,
       "value": "2020"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5019,
+      "offset": 5765,
       "length": 4,
       "value": "2021"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5167,
+      "offset": 5913,
       "length": 4,
       "value": "2022"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5308,
+      "offset": 6054,
       "length": 4,
       "value": "2023"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5438,
+      "offset": 6184,
       "length": 4,
       "value": "2024"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5546,
+      "offset": 6292,
       "length": 4,
       "value": "2025"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5660,
+      "offset": 6406,
       "length": 4,
       "value": "2026"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5772,
+      "offset": 6518,
       "length": 4,
       "value": "2027"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 5867,
+      "offset": 6613,
       "length": 4,
       "value": "2028"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 6013,
+      "offset": 6759,
       "length": 4,
       "value": "2029"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 6155,
+      "offset": 6901,
       "length": 4,
       "value": "2030"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 6296,
+      "offset": 7042,
       "length": 4,
       "value": "2031"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 6445,
+      "offset": 7191,
       "length": 4,
       "value": "2032"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 6619,
+      "offset": 7365,
       "length": 4,
       "value": "2033"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "StringLiteral",
-      "offset": 7376,
+      "offset": 8122,
       "length": 28,
       "value": "\"co.payengine.devicepayment\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 7813,
+      "offset": 8559,
       "length": 4,
       "value": "1000"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 7932,
+      "offset": 8678,
       "length": 4,
       "value": "1001"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 8025,
+      "offset": 8771,
       "length": 4,
       "value": "1002"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 8104,
+      "offset": 8850,
       "length": 4,
       "value": "1003"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 8195,
+      "offset": 8941,
       "length": 4,
       "value": "1006"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 8263,
+      "offset": 9009,
       "length": 4,
       "value": "1007"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/Errors\/PEProcessingError.swift",
       "kind": "IntegerLiteral",
-      "offset": 8341,
+      "offset": 9087,
       "length": 4,
       "value": "1011"
     },
@@ -33196,14 +35172,14 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentResult.swift",
       "kind": "BooleanLiteral",
-      "offset": 3862,
+      "offset": 4378,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Models\/PEPaymentResult.swift",
       "kind": "BooleanLiteral",
-      "offset": 4585,
+      "offset": 5101,
       "length": 5,
       "value": "false"
     },
@@ -33244,43 +35220,36 @@
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
+      "kind": "IntegerLiteral",
+      "offset": 33572,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
+      "kind": "IntegerLiteral",
+      "offset": 41157,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
+      "kind": "IntegerLiteral",
+      "offset": 47925,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
       "kind": "BooleanLiteral",
-      "offset": 33890,
+      "offset": 55145,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
-      "kind": "StringLiteral",
-      "offset": 35737,
-      "length": 96,
-      "value": "\"Transaction cannot be processed, as we cannot determine the surcharge. Please try again later.\""
-    },
-    {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
-      "kind": "IntegerLiteral",
-      "offset": 46924,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
-      "kind": "IntegerLiteral",
-      "offset": 54509,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
-      "kind": "IntegerLiteral",
-      "offset": 61277,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PEDeviceTTP.swift",
+      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/Implementations\/PESurchargeResolver.swift",
       "kind": "BooleanLiteral",
-      "offset": 68505,
+      "offset": 1690,
       "length": 5,
       "value": "false"
     },
@@ -33406,21 +35375,21 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/UI\/PESurchargeReviewViewController.swift",
       "kind": "IntegerLiteral",
-      "offset": 997,
+      "offset": 1171,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/UI\/PESurchargeReviewViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 8975,
+      "offset": 9968,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/UI\/PESurchargeReviewViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 16280,
+      "offset": 17397,
       "length": 5,
       "value": "false"
     },
@@ -33490,63 +35459,63 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "Array",
-      "offset": 5224,
+      "offset": 5136,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "IntegerLiteral",
-      "offset": 22672,
+      "offset": 23044,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "Dictionary",
-      "offset": 22707,
+      "offset": 23079,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "StringLiteral",
-      "offset": 23088,
+      "offset": 23460,
       "length": 28,
       "value": "\"CFBundleShortVersionString\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "StringLiteral",
-      "offset": 23132,
+      "offset": 23504,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "StringLiteral",
-      "offset": 23238,
+      "offset": 23610,
       "length": 17,
       "value": "\"CFBundleVersion\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "StringLiteral",
-      "offset": 23271,
+      "offset": 23643,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "StringLiteral",
-      "offset": 23298,
+      "offset": 23670,
       "length": 18,
       "value": "\"\""
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEPaymentDevice.swift",
       "kind": "StringLiteral",
-      "offset": 23315,
+      "offset": 23687,
       "length": 1,
       "value": "\"\""
     },
@@ -33567,21 +35536,14 @@
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEDefaults.swift",
       "kind": "IntegerLiteral",
-      "offset": 1441,
+      "offset": 1276,
       "length": 2,
       "value": "30"
     },
     {
       "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEDefaults.swift",
       "kind": "IntegerLiteral",
-      "offset": 1576,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/Volumes\/M2-500\/Workspaces\/PayEngine\/pf-device-payment-ios\/PEDevicePaymentSDK\/PEDevicePaymentSDK\/PEDefaults.swift",
-      "kind": "IntegerLiteral",
-      "offset": 2093,
+      "offset": 1668,
       "length": 2,
       "value": "60"
     },
