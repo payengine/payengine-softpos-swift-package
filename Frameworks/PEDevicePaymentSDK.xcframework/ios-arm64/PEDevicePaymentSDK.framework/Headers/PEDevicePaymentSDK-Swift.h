@@ -441,15 +441,24 @@ SWIFT_CLASS("_TtC18PEDevicePaymentSDK7PEAlert")
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
 
+@class PESurchargeEligibility;
 /// Card information surfaced after a successful card read, before the transaction is submitted.
-/// Provided to the integrator via <code>PEDeviceDelegate/onCardRead(card:handler:)</code>. Fields are optional
-/// because availability depends on what the reader/processor exposes for a given card.
+/// Provided to the integrator via <code>PEDeviceDelegate/onCardRead(card:handler:)</code>, after the surcharge
+/// quote has run, so <code>eligibility</code> already carries its verdict. Fields are optional because
+/// availability depends on what the reader/processor exposes for a given card.
 SWIFT_CLASS("_TtC18PEDevicePaymentSDK10PECardInfo")
 @interface PECardInfo : NSObject
 /// The card Bank Identification Number (the leading digits of the card number), if available.
 @property (nonatomic, readonly, copy) NSString * _Nullable bin;
 /// The last four digits of the card number, if available.
 @property (nonatomic, readonly, copy) NSString * _Nullable last4;
+/// The surcharge eligibility verdict for this card, from the surcharge quote the SDK ran before
+/// calling you.
+/// <code>nil</code> when the quote gave no verdict, or one this SDK cannot read: the merchant’s
+/// eligibility-failure policy then decides <code>PESurchargeHandler/maxAllowedSurcharge</code>. Also <code>nil</code>
+/// from a backend that predates eligibility reporting, where the maximum is the merchant rate or
+/// the declared ceiling, as before.
+@property (nonatomic, readonly, strong) PESurchargeEligibility * _Nullable eligibility;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -624,19 +633,45 @@ SWIFT_PROTOCOL("_TtP18PEDevicePaymentSDK16PEDeviceDelegate_")
 /// \param success True if the card reader operation is completed successfully. False otherwise
 ///
 - (void)onCardReadWithSuccess:(BOOL)success;
-/// Called after a successful card read so you can decide the surcharge before the transaction is
-/// submitted. Supported by both Swift and Objective-C.
-/// Inspect the <code>PECardInfo</code> (BIN / last 4), optionally call your own pricing service (async is
-/// fine, the SDK waits for your decision), then call <em>exactly one</em> of
-/// <code>PESurchargeHandler/provideSurcharge(_:)</code> (up to <code>PESurchargeHandler/maxAllowedSurcharge</code>),
-/// <code>PESurchargeHandler/bypassSurcharge()</code>, or <code>PESurchargeHandler/useDefaultSurcharge()</code>.
-/// Cards that aren’t eligible for a surcharge (e.g. debit / prepaid) result in no surcharge.
-/// Only invoked when the request declared a <code>PEPaymentRequest/surchargePercentage</code> ceiling. An
-/// amount passed to <code>PESurchargeHandler/provideSurcharge(_:)</code> must not exceed that ceiling,
-/// otherwise the transaction fails.
-/// \param card Information about the card that was read.
+/// Called after a successful card read so you can decide the surcharge before the cardholder
+/// reviews it and the transaction is authorized. Supported by both Swift and Objective-C.
+/// Called on every sale that can carry a surcharge, whether or not it declared
+/// <code>PEPaymentRequest/surchargePercentage</code> or <code>PEPaymentRequest/surchargeAmount</code>: every sale on
+/// a merchant account that surcharges, unless <code>PEPaymentRequest/surchargeBypass</code> is set. With no
+/// surcharge configuration from PayEngine at all, only a sale that declares one of them is called.
+/// The SDK has PayEngine quote the surcharge before calling you, so <code>PECardInfo/eligibility</code> carries the
+/// card’s eligibility verdict and <code>PESurchargeHandler/maxAllowedSurcharge</code> the most you may charge.
+/// Use <code>handler.maxAllowedSurcharge</code> as the limit for <code>provideSurcharge</code>. It is the lower of the
+/// eligibility maximum and the ceiling the sale declares, rounded down to the cent, and it is set
+/// even when the eligibility check gave no answer. <code>card.eligibility</code> tells you whether the card is
+/// eligible and what kind of card it is; its <code>maxAmount</code> is the eligibility check’s own figure and
+/// can be higher than what the SDK accepts.
+/// Inspect the card, optionally call your own pricing service (async is fine, the SDK waits until
+/// <code>PESurchargeHandler/deadlineMillis</code>), then call <em>exactly one</em> of
+/// <code>PESurchargeHandler/provideSurcharge(_:rate:)</code> or
+/// <code>PESurchargeHandler/provideSurcharge(_:taxAmount:rate:taxRate:)</code> (up to
+/// <code>PESurchargeHandler/maxAllowedSurcharge</code>), <code>PESurchargeHandler/bypassSurcharge()</code>,
+/// <code>PESurchargeHandler/useDefaultSurcharge()</code>, or <code>PESurchargeHandler/failSurcharge()</code> when you
+/// cannot determine the surcharge, which fails the sale with error code 1018. This method cannot
+/// throw; catch your own errors and call <code>failSurcharge()</code>. A provided amount above the maximum fails the
+/// transaction; a positive amount on a card that is not eligible is refused without ending the
+/// sale. With a named <code>PEPaymentRequest/surchargeAmount</code>, providing a positive amount throws, since
+/// the amount is already fixed; bypassing still applies.
+/// You have 30 seconds; <code>PESurchargeHandler/deadlineMillis</code> is when they end. If nothing is
+/// decided by then, the sale fails with error code 1017, “Transaction timeout”, and nothing is
+/// authorized.
+/// Not called when the card has no readable BIN or there is no merchant to check it for, or when
+/// the merchant’s policy declines sales the eligibility check could not answer and it did not
+/// answer. The sale goes on with no surcharge in the first case and fails in the second.
+/// If you do not implement this method, the SDK applies the default surcharge: the quoted
+/// surcharge, held to <code>PESurchargeHandler/maxAllowedSurcharge</code>, on a sale that declares a
+/// surcharge (itself or through the merchant’s auto-charge), and no surcharge on a sale that
+/// declares none.
+/// Called on the main thread.
+/// \param card Information about the card that was read (BIN, last 4), including its eligibility
+/// verdict.
 ///
-/// \param handler Gate used to make the surcharge decision and continue the transaction.
+/// \param handler The one-shot gate used to make the surcharge decision and continue the transaction.
 ///
 - (void)onCardReadWithCard:(PECardInfo * _Nonnull)card handler:(PESurchargeHandler * _Nonnull)handler;
 /// <code>onDiscoveringDevice</code> is a delegate callback that notifies the device when BT device search starts and end
@@ -706,6 +741,25 @@ typedef SWIFT_ENUM(NSInteger, PEErrorCode, open) {
   PEErrorCodeNotConnected = 1007,
 /// An internal server error occurred. (1011)
   PEErrorCodeServerError = 1011,
+};
+
+/// The funding source of the card just read.
+/// <code>unknown</code> stands in for “not reported”: the quote sent no funding source, or one this version
+/// of the SDK does not recognize. It is the zero case because the Objective-C bridge cannot express
+/// an optional enum, the same as <code>PESurchargeStatus/unknown</code>.
+typedef SWIFT_ENUM(NSInteger, PEFundingSource, open) {
+/// No funding source was reported, or one this version of the SDK does not recognize.
+  PEFundingSourceUnknown = 0,
+/// A credit card.
+  PEFundingSourceCredit = 1,
+/// A debit card.
+  PEFundingSourceDebit = 2,
+/// A prepaid card.
+  PEFundingSourcePrepaid = 3,
+/// A gift card.
+  PEFundingSourceGift = 4,
+/// A charge card.
+  PEFundingSourceCharge = 5,
 };
 
 @class TerminalInfo;
@@ -936,14 +990,15 @@ SWIFT_CLASS_PROPERTY(@property (nonatomic, class, strong) id <IPEEnvironment> _N
 ///     the sale ends exactly as if the cardholder had pressed Cancel: nothing is charged, the
 ///     result fails with error code 1015 and <code>PEPaymentResult/surchargeStatus</code> reads
 ///     <code>PESurchargeStatus/declined</code>. A cancel made after the card was read but before the screen
-///     opens, for example while <code>PEDeviceDelegate/onCardRead(card:handler:)</code> is resolving the
-///     surcharge, ends the sale the same way when the screen would open, without showing it.
+///     opens ends the sale the same way, without showing it, and nothing is authorized. While
+///     <code>PEDeviceDelegate/onCardRead(card:handler:)</code> is deciding, the sale ends immediately: the SDK
+///     stops waiting, and a decision your handler makes after it is ignored. While the eligibility
+///     check is still running, the sale ends as soon as it returns, and <code>onCardRead</code> is not called.
 ///   </li>
 ///   <li>
 ///     <em>Once the cardholder has pressed Confirm</em>, the sale is being authorized and a cancel is
-///     ignored. The same applies once the card has been read on a sale that shows no review screen,
-///     because it carries no surcharge to confirm. To undo a sale that went through, void or refund
-///     it.
+///     ignored. The same applies to a sale with no review screen once its surcharge is settled and
+///     authorization has started. To undo a sale that went through, void or refund it.
 ///   </li>
 /// </ul>
 /// A cancel that arrives after the cardholder has already answered the alert or the review screen
@@ -1150,14 +1205,19 @@ SWIFT_PROTOCOL("_TtP18PEDevicePaymentSDK15PEPaymentResult_")
 @property (nonatomic, readonly) enum PESurchargeStatus surchargeStatus;
 /// Whether the surcharge was bypassed for this transaction.
 @property (nonatomic, readonly) BOOL surchargeBypass;
-/// The amount the surcharge was priced on. <code>nil</code> unless a surcharge was charged.
+/// The amount the surcharge was priced on. <code>nil</code> unless a surcharge was charged. For a surcharge
+/// your app provided with a <code>PESurchargeRate</code> base, that base exactly as you passed it.
 @property (nonatomic, readonly, copy) NSString * _Nullable surchargeBase;
 /// The surcharge as a percent of <code>surchargeBase</code>, after any cap the eligibility check
-/// applied. A plain number such as “3” or “2.75”.
+/// applied. A plain number such as “3” or “2.75”. For a surcharge your app provided, the
+/// <code>PESurchargeRate</code> you passed with it, exactly as given, or <code>nil</code> when you passed none.
 @property (nonatomic, readonly, copy) NSString * _Nullable surchargeAppliedPercentage;
 /// The sales tax on the goods, echoed back from the request.
 @property (nonatomic, readonly, copy) NSString * _Nullable salesTax;
-/// The rate charged on the surcharge itself, as a percent. <code>nil</code> when the sale declared none.
+/// The rate charged on the surcharge itself, as a percent. <code>nil</code> when the sale declared none. When
+/// your app provided the surcharge tax amount itself with
+/// <code>PESurchargeHandler/provideSurcharge(_:taxAmount:rate:taxRate:)</code>, the <code>taxRate</code> you passed,
+/// exactly as given, or <code>nil</code> when you passed none, since a summed amount has no single rate.
 @property (nonatomic, readonly, copy) NSString * _Nullable surchargeTaxRate;
 /// The tax charged on the surcharge, priced on <code>surchargeAmount</code>.
 @property (nonatomic, readonly, copy) NSString * _Nullable surchargeTaxAmount;
@@ -1179,49 +1239,166 @@ SWIFT_PROTOCOL("_TtP18PEDevicePaymentSDK15PEPaymentResult_")
 @property (nonatomic, readonly) BOOL isInconclusive;
 @end
 
-/// Errors thrown when providing an invalid surcharge via <code>PESurchargeHandler/provideSurcharge(_:)</code>.
+SWIFT_ENUM_FWD_DECL(NSInteger, PESurchargeEligibilitySource)
+/// Whether the card just read may carry a surcharge on this sale, and how much at most.
+/// Handed to you on <code>PECardInfo/eligibility</code> in <code>PEDeviceDelegate/onCardRead(card:handler:)</code>.
+/// The SDK has already applied it to <code>PESurchargeHandler/maxAllowedSurcharge</code>, so you only need it
+/// to explain the result or to price per invoice yourself.
+SWIFT_CLASS("_TtC18PEDevicePaymentSDK22PESurchargeEligibility")
+@interface PESurchargeEligibility : NSObject
+/// Whether the card may carry a surcharge. When <code>false</code>, a positive amount passed to
+/// <code>PESurchargeHandler/provideSurcharge(_:rate:)</code> is refused with <code>PESurchargeError/notEligible</code>.
+@property (nonatomic, readonly) BOOL isEligible;
+/// The highest surcharge rate allowed, as a percent. NMI’s maximum when <code>source</code> is
+/// <code>PESurchargeEligibilitySource/nmi</code>, the merchant’s rate when it is
+/// <code>PESurchargeEligibilitySource/merchantRules</code>. <code>nil</code> when the quote did not say.
+@property (nonatomic, readonly, strong) NSDecimalNumber * _Nullable maxPercent;
+/// The highest surcharge allowed on this sale’s surcharge base, as an amount. <code>nil</code> when the
+/// quote did not say.
+/// Use <code>handler.maxAllowedSurcharge</code> as the limit for <code>provideSurcharge</code>. It is the lower of the
+/// eligibility maximum and the ceiling the sale declares, rounded down to the cent, and it is set
+/// even when the eligibility check gave no answer. <code>card.eligibility</code> tells you whether the card is
+/// eligible and what kind of card it is; its <code>maxAmount</code> is the eligibility check’s own figure and
+/// can be higher than what the SDK accepts.
+/// Do not use it as the limit for <code>provideSurcharge</code>; use <code>maxAllowedSurcharge</code>.
+@property (nonatomic, readonly, strong) NSDecimalNumber * _Nullable maxAmount;
+/// The card’s funding source, as the surcharge eligibility check reported it. Against an older
+/// backend that does not send it with the verdict, it is PayEngine’s own card data instead.
+/// <code>PEFundingSource/unknown</code> when neither reported one.
+@property (nonatomic, readonly) enum PEFundingSource fundingSource;
+/// Who decided the verdict.
+@property (nonatomic, readonly) enum PESurchargeEligibilitySource source;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+/// Who decided a <code>PESurchargeEligibility</code> verdict.
+typedef SWIFT_ENUM(NSInteger, PESurchargeEligibilitySource, open) {
+/// NMI’s surcharge eligibility check answered for this card.
+  PESurchargeEligibilitySourceNmi = 0,
+/// PayEngine applied the merchant’s own surcharge rules, without asking NMI.
+  PESurchargeEligibilitySourceMerchantRules = 1,
+};
+
+/// Errors thrown when providing an invalid surcharge via <code>PESurchargeHandler/provideSurcharge(_:rate:)</code>
+/// or <code>PESurchargeHandler/provideSurcharge(_:taxAmount:rate:taxRate:)</code>.
 typedef SWIFT_ENUM(NSInteger, PESurchargeError, open) {
 /// A fixed <code>surchargeAmount</code> was provided in the request, so it cannot be changed after the read.
 /// Numbering starts at 1: bridged to <code>NSError</code>, a code of 0 conventionally reads as “no error”.
   PESurchargeErrorFixedSurchargeAlreadySet = 1,
-/// No <code>surchargePercentage</code> ceiling was declared in the request, so no surcharge can be applied.
+/// Nothing bounds a surcharge on this sale: no eligibility maximum, no merchant rate and no
+/// declared <code>PEPaymentRequest/surchargePercentage</code>. <code>PESurchargeHandler/maxAllowedSurcharge</code>
+/// is 0, so a positive amount cannot be applied.
   PESurchargeErrorNoSurchargeCeilingDeclared = 2,
-/// The surcharge amount exceeds the declared percentage ceiling.
+/// The surcharge amount exceeds the allowed maximum, <code>PESurchargeHandler/maxAllowedSurcharge</code>.
   PESurchargeErrorExceedsDeclaredCeiling = 3,
 /// The surcharge amount is negative.
   PESurchargeErrorNegativeAmount = 4,
+/// No surcharge may be applied to this card: it is not eligible
+/// (<code>PESurchargeEligibility/isEligible</code> is <code>false</code>), or the eligibility check gave no answer and
+/// the merchant’s policy for that is to process without a surcharge. A positive amount cannot be
+/// applied; the sale can go on with no surcharge.
+  PESurchargeErrorNotEligible = 5,
+/// The tax amount cannot be a tax on the surcharge: it is negative, has more than two decimal
+/// places, or is more than the highest surcharge tax rate (25%) applied to the amount, which
+/// catches a slip such as 3.00 for 0.03.
+  PESurchargeErrorInvalidTaxAmount = 6,
 };
 static NSString * _Nonnull const PESurchargeErrorDomain = @"PEDevicePaymentSDK.PESurchargeError";
 
 /// A gate handed to the integrator in <code>PEDeviceDelegate/onCardRead(card:handler:)</code> to decide the
 /// surcharge after a card read. Works for both Swift and Objective-C.
-/// Inspect the card (via <code>PECardInfo</code>), optionally call your own backend / pricing service (async
-/// is fine, the SDK waits), then call <em>exactly one</em> of <code>provideSurcharge(_:)</code>,
-/// <code>bypassSurcharge()</code>, or <code>useDefaultSurcharge()</code> to continue. The SDK waits for a decision
-/// before authorizing. Calling more than one (or any after the first) is a no-op.
+/// Inspect the card (via <code>PECardInfo</code>, including its <code>PECardInfo/eligibility</code>), optionally call
+/// your own backend / pricing service (async is fine, the SDK waits until <code>deadlineMillis</code>), then call
+/// <em>exactly one</em> of <code>provideSurcharge(_:rate:)</code>, <code>provideSurcharge(_:taxAmount:rate:taxRate:)</code>,
+/// <code>bypassSurcharge()</code>, <code>useDefaultSurcharge()</code> or <code>failSurcharge()</code> to continue. Calling more
+/// than one (or any after the first) is a no-op. Nothing called by <code>deadlineMillis</code> fails the sale
+/// with error code 1017.
+/// \code
+/// func onCardRead(card: PECardInfo, handler: PESurchargeHandler) {
+///     Task {
+///         guard let priced = try? await myBackend.surcharge(bin: card.bin, eligibility: card.eligibility) else {
+///             handler.failSurcharge()
+///             return
+///         }
+///         do {
+///             try handler.provideSurcharge(priced.amount, taxAmount: priced.tax,
+///                                          rate: .rate(priced.percent, base: priced.base),
+///                                          taxRate: .rate(priced.taxPercent))
+///         } catch PESurchargeError.notEligible {
+///             handler.bypassSurcharge()
+///         }
+///     }
+/// }
+///
+/// \endcode
 SWIFT_CLASS("_TtC18PEDevicePaymentSDK18PESurchargeHandler")
 @interface PESurchargeHandler : NSObject
-/// The maximum surcharge allowed for this transaction, derived from the declared percentage
-/// ceiling and rounded to the currency’s minor unit. <code>nil</code> when no ceiling was declared.
+/// When the SDK stops waiting for your decision, in milliseconds since 1970 (wall clock). Decide
+/// before this; after it the sale fails with error code 1017, “Transaction timeout”, nothing is
+/// authorized, and a decision made later is ignored. This holds also when the app was in the
+/// background past it.
+/// You have 30 seconds from the callback; this is when they end.
+@property (nonatomic, readonly) int64_t deadlineMillis;
+/// The maximum surcharge allowed for this transaction, rounded down to the currency’s minor
+/// unit.
+/// The same ceiling PayEngine’s own surcharge decision applies. With an eligibility verdict it is
+/// the verdict’s <code>PESurchargeEligibility/maxAmount</code> (NMI’s ceiling, or the merchant’s fallback
+/// rate when NMI named none), held to the ceiling the sale declared:
+/// <code>PEPaymentRequest/surchargeAmount</code>, or <code>PEPaymentRequest/surchargePercentage</code> applied to
+/// the sale, including one auto-charge filled in. Without a verdict it is the declared ceiling,
+/// or the merchant’s surcharge rate when the sale declared none. Rates are applied to the amount
+/// the sale prices its surcharge on, which leaves out the sales tax when
+/// <code>PEPaymentRequest/skipSurchargeOnTax</code> is set. It is 0 when the card is not eligible, when
+/// there is nothing to bound it, and when the eligibility check gave no answer and the
+/// merchant’s policy for that is to process without a surcharge.
 /// Rounded because a percentage of an amount is rarely a chargeable figure: 3.99% of 10.00 is
 /// 0.3990, which is chargeable as 0.39. An amount you compute the same way is accepted, since
-/// both it and the ceiling drop the fraction of a cent.
-/// This bounds the surcharge alone. When the sale declares a <code>surchargeTaxRate</code>, that tax is
-/// authorized on top of whatever surcharge you apply, so the cardholder is charged more than
-/// this: a 3% ceiling on 100.00 with 8.25% tax bills as 3.00 plus 0.25 tax.
-@property (nonatomic, readonly, strong) NSDecimalNumber * _Nullable maxAllowedSurcharge;
-/// Objective-C entry point for <code>provideSurcharge(_:)</code>, carrying the <code>provideSurcharge:error:</code>
-/// selector.
+/// both it and the maximum drop the fraction of a cent.
+/// This bounds the surcharge alone. The tax on the surcharge is authorized on top of it: a 3%
+/// maximum on 100.00 with 8.25% tax bills as 3.00 plus 0.25 tax.
+/// Use <code>handler.maxAllowedSurcharge</code> as the limit for <code>provideSurcharge</code>. It is the lower of the
+/// eligibility maximum and the ceiling the sale declares, rounded down to the cent, and it is set
+/// even when the eligibility check gave no answer. <code>card.eligibility</code> tells you whether the card is
+/// eligible and what kind of card it is; its <code>maxAmount</code> is the eligibility check’s own figure and
+/// can be higher than what the SDK accepts.
+@property (nonatomic, readonly, strong) NSDecimalNumber * _Nonnull maxAllowedSurcharge;
+/// Objective-C entry point for <code>provideSurcharge(_:rate:)</code>, carrying the <code>provideSurcharge:error:</code>
+/// selector. It takes no rate: <code>PESurchargeRate</code> does not bridge to Objective-C, so the review
+/// screen shows a plain “Surcharge” line and no rate is reported.
 /// <code>Decimal</code> bridges as the raw <code>NSDecimal</code> struct, while the rest of the surcharge API is
 /// exposed as <code>NSDecimalNumber</code>, so Objective-C gets this one instead. The distinct Swift name
 /// keeps the two from being ambiguous for a literal argument, mirroring
 /// <code>PEPaymentRequest/surchargeAmountNumber</code>.
 - (BOOL)provideSurcharge:(NSDecimalNumber * _Nonnull)amount error:(NSError * _Nullable * _Nullable)error;
+/// Objective-C entry point for <code>provideSurcharge(_:taxAmount:rate:taxRate:)</code>, carrying the
+/// <code>provideSurcharge:taxAmount:error:</code> selector. It takes no rate and no tax rate, which do not
+/// bridge to Objective-C. See <code>provideSurchargeNumber(_:)</code>.
+- (BOOL)provideSurcharge:(NSDecimalNumber * _Nonnull)amount taxAmount:(NSDecimalNumber * _Nonnull)taxAmount error:(NSError * _Nullable * _Nullable)error;
 /// Continues the transaction with no surcharge applied.
 - (void)bypassSurcharge;
 /// Continues the transaction without providing a custom surcharge. Any default surcharge configured
 /// for the merchant is applied; otherwise no surcharge is added.
 - (void)useDefaultSurcharge;
+/// Ends the sale at once because you could not determine the surcharge, for example when your
+/// pricing service failed. Nothing is authorized, and the sale fails with error code 1018, “The
+/// surcharge cannot be determined. Please try again.”
+/// A one-shot decision like the others: the first decision method you call wins. Safe from any
+/// thread.
+/// \code
+/// func onCardRead(card: PECardInfo, handler: PESurchargeHandler) {
+///     Task {
+///         do {
+///             let priced = try await myBackend.surcharge(bin: card.bin)
+///             try handler.provideSurcharge(priced.amount)
+///         } catch {
+///             handler.failSurcharge()
+///         }
+///     }
+/// }
+///
+/// \endcode
+- (void)failSurcharge;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 @end
@@ -1252,6 +1429,12 @@ typedef SWIFT_ENUM(NSInteger, PESurchargeStatus, open) {
 /// The cardholder was shown the priced surcharge after the tap and refused it, so nothing was
 /// authorized and the transaction was cancelled.
   PESurchargeStatusDeclined = 6,
+/// Your <code>onCardRead</code> handler provided a surcharge of 0 for a card that may be surcharged, so only
+/// the base amount was charged.
+/// Distinct from <code>notEligible</code>, a card that may not be surcharged at all, and from
+/// <code>bypassed</code>, which <code>PESurchargeHandler/bypassSurcharge()</code> and
+/// <code>PEPaymentRequest/surchargeBypass</code> report.
+  PESurchargeStatusZeroSurcharge = 7,
 };
 
 /// A result handler used to receive a callback when a transaction result is dismissed.
